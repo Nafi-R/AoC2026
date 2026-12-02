@@ -1,5 +1,20 @@
+const COLOR_ORDER: &[u8] = "roygbv".as_bytes();
+
 pub fn part1(_file_lines: impl Iterator<Item = String>) -> Option<i64> {
-    todo!();
+    let program: String = _file_lines.collect::<Vec<String>>()[0].clone();
+    let mut distance: i64 = 0;
+
+    let mut i: usize = 0;
+    for letter in program.chars() {
+        let mut is_first: bool = true;
+        while letter as u8 != COLOR_ORDER[i] || is_first {
+            is_first = false;
+            i = (i + 1) % COLOR_ORDER.len();
+            distance += 1;
+        }
+    }
+
+    Some(distance)
 }
 
 pub fn part2(_file_lines: impl Iterator<Item = String>) -> Option<i64> {
